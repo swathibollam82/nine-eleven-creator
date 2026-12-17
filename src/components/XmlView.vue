@@ -51,15 +51,13 @@ const title = computed(() => {
 const closeTag = function () {
   tabString = tabString.substring(0, tabString.length - 4);
   const endTag = path.pop();
-  xml += tabString + '</' + endTag + '>
-';
+  xml += tabString + '</' + endTag + '>';
 };
 
 const addTag = function (segment) {
   tabString += '    ';
   path.push(segment);
-  xml += tabString + '<' + segment + '>
-';
+  xml += tabString + '<' + segment + '>';
 };
 
 const prepPath = function (currentPathArray) {
@@ -100,16 +98,14 @@ const writeValue = function (key, value) {
     if (value === 'null') {
       value = '';
     }
-    xml += tabString + '<' + key + '>' + (value + '').trim() + '</' + key + '>
-';
+    xml += tabString + '<' + key + '>' + (value + '').trim() + '</' + key + '>';
   }
 };
 
 const actualRecords = computed(() => {
   for (let i = 0; i < sanitizedRecords.value.length; i++) {
     const items = Object.keys(sanitizedRecords.value[i]);
-    xml += tabString + '<Eligibility>
-';
+    xml += tabString + '<Eligibility>';
     tabString += '    ';
     for (let k = 0; k < items.length; k++) {
       const currentPath = items[k];
@@ -180,8 +176,7 @@ const actualRecords = computed(() => {
     while (path.length) {
       closeTag();
     }
-    xml += '        </Eligibility>
-';
+    xml += '        </Eligibility>';
     tabString = '        ';
   }
   return xml;
